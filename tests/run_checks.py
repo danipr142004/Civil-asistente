@@ -129,7 +129,7 @@ print("== Endpoint HTTP /api/chat")
 import api.chat as chat  # noqa: E402
 
 chat._grafo = g
-os.environ["ANTHROPIC_API_KEY"] = "dummy"
+os.environ["GOOGLE_API_KEY"] = "dummy"
 g2 = construir_grafo(LLMFalso())
 chat._grafo = g2
 srv = HTTPServer(("127.0.0.1", 0), chat.handler)

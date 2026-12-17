@@ -1,4 +1,4 @@
-# Andes Civil Ingeniería · Sitio web con asistente virtual (LangGraph + Claude + Pinecone)
+# Andes Civil Ingeniería · Sitio web con asistente virtual (LangGraph + Gemini + Pinecone)
 
 Proyecto final del curso **Agentes IA: de la automatización visual al código con n8n, Python y Claude**.
 
@@ -14,7 +14,7 @@ api/chat.py  (función serverless de Vercel, Python)
       │
       ▼
 andes_agent/graph.py  ── Grafo de LangGraph ──────────────────────────┐
-   START → [agente = Claude con tools] ──¿pidió herramientas?── sí → [tools] ─┐
+   START → [agente = Gemini con tools] ──¿pidió herramientas?── sí → [tools] ─┐
                   ▲                                         no → END           │
                   └───────────────────────────────────────────────────────────┘
       herramientas (andes_agent/tools.py y rag.py)
@@ -30,7 +30,7 @@ andes_agent/graph.py  ── Grafo de LangGraph ──────────�
 |---|---|
 | Sitio con menús y pestañas | `public/`: Inicio, Servicios, Preguntas frecuentes, Contacto y Asistente virtual |
 | Chat que funciona en la web publicada | `public/asistente.html` + `api/chat.py` desplegados en Vercel |
-| LLM | Claude (`claude-sonnet-5-5`) con `langchain-anthropic` |
+| LLM | Gemini (`gemini-2.5-flash`, plan gratuito) con `langchain-google-genai` |
 | Agente en Python con LangGraph | `andes_agent/graph.py` (`StateGraph` + `ToolNode`) |
 | 3+ herramientas de 2+ tipos | 6 herramientas: 2 de consulta, 3 de cálculo y 1 de acción |
 | RAG con PDF de 20+ páginas y Pinecone | `docs/Catalogo_Andes_Civil.pdf` (24 páginas) → `scripts/ingest_pinecone.py` → `buscar_en_documentos` (herramienta aparte, no cuenta en el mínimo) |
@@ -65,7 +65,7 @@ python dev_server.py                                   # abre http://localhost:3
 ```
 
 Claves necesarias:
-- `ANTHROPIC_API_KEY`: en <https://console.anthropic.com> (Settings → API keys). Requiere crédito en la cuenta.
+- `GOOGLE_API_KEY`: en <https://aistudio.google.com/apikey> (plan gratuito, sin tarjeta).
 - `PINECONE_API_KEY`: en <https://app.pinecone.io> (plan gratuito). El script crea el índice `andes-civil` (1024 dimensiones, coseno, AWS us-east-1) y calcula los embeddings con Pinecone Inference, así que **no necesitas una clave de OpenAI**.
 
 Sin `PINECONE_API_KEY` el agente usa un buscador local sobre `data/chunks.json` (solo para desarrollo; para entregar y para el video usa Pinecone).
@@ -85,7 +85,7 @@ Crea antes el repositorio vacío en GitHub. El archivo `.env` está en `.gitigno
 
 1. En <https://vercel.com> → **Add New → Project** → importa el repositorio.
 2. *Framework Preset*: **Other**. No cambies nada más (Vercel sirve `public/` y detecta `api/chat.py`).
-3. En **Environment Variables** agrega `ANTHROPIC_API_KEY` y `PINECONE_API_KEY` (y opcionalmente `WEBHOOK_URL`).
+3. En **Environment Variables** agrega `GOOGLE_API_KEY` y `PINECONE_API_KEY` (y opcionalmente `WEBHOOK_URL`).
 4. **Deploy**. Abre la URL, entra a *Asistente virtual* y haz una pregunta.
 
 Si cambias variables de entorno, haz *Redeploy*. Los errores del backend aparecen en Vercel → *Logs*.
@@ -96,7 +96,7 @@ Si cambias variables de entorno, haz *Redeploy*. Los errores del backend aparece
 - **Agenda simulada**: `consultar_disponibilidad_visitas` genera turnos de forma determinista (~25 % ocupados) y aplica la regla de 24 h de anticipación. Como Vercel no guarda archivos, la reserva no queda en una base de datos; si defines `WEBHOOK_URL` (por ejemplo un webhook de n8n que escriba en Google Sheets o envíe un correo), cada reserva se envía allí.
 - **Cálculos referenciales**: las dosificaciones y los costos por m² son valores de referencia definidos en `andes_agent/data.py`, no tablas oficiales.
 - **Sin estado en el servidor**: el navegador envía el historial en cada mensaje (últimos 16), así la función serverless no necesita memoria.
-- **Costos**: cada mensaje consume tokens de Claude; puedes usar `ANTHROPIC_MODEL=claude-haiku-5-5` para abaratar.
+- **Límites**: el plan gratuito de Gemini tiene límites de uso por minuto y por día. Si cambia el nombre del modelo, define `GEMINI_MODEL` en las variables de entorno.
 
 ## Cambiar de negocio o de PDF
 

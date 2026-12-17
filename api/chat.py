@@ -72,8 +72,8 @@ class handler(BaseHTTPRequestHandler):
         except (ValueError, json.JSONDecodeError) as e:
             return self._enviar(400, {"error": str(e)})
 
-        if not os.environ.get("ANTHROPIC_API_KEY"):
-            return self._enviar(500, {"error": "El servidor no tiene configurada la ANTHROPIC_API_KEY."})
+        if not (os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY")):
+            return self._enviar(500, {"error": "El servidor no tiene configurada la GOOGLE_API_KEY."})
         try:
             from andes_agent import responder
 

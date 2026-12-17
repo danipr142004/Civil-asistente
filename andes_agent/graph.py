@@ -12,7 +12,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 from .data import EMPRESA
 from .tools import TOOLS, ahora
 
-MODELO = os.environ.get("ANTHROPIC_MODEL", "claude-sonnet-5-5")
+MODELO = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
 
 _DIAS = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
 
@@ -55,9 +55,12 @@ class Estado(TypedDict):
 def construir_grafo(llm: Any = None):
     """Crea y compila el grafo. Se puede inyectar un `llm` falso para pruebas."""
     if llm is None:
-        from langchain_anthropic import ChatAnthropic
+        from langchain_google_genai import ChatGoogleGenerativeAI
 
-        llm = ChatAnthropic(model=MODELO, temperature=0.2, max_tokens=1200, timeout=45, max_retries=2)
+        llm = ChatGoogleGenerativeAI(
+            model=MODELO, temperature=0.2, max_output_tokens=1200, timeout=45, max_retries=2,
+            google_api_key=os.environ.get("GOOGLE_API_KEY") or os.environ.get("GEMINI_API_KEY"),
+        )
     llm_con_tools = llm.bind_tools(TOOLS)
 
     def nodo_agente(estado: Estado) -> dict:
