@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Asistente virtual | Andes Civil Ingeniería</title>
+<meta name="description" content="Chatea con Andi: precios, cálculos de concreto, costos de obra y agenda de visitas técnicas.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/estilos.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='8' fill='%23f2a900'/%3E%3Crect x='10' y='8' width='20' height='24' fill='none' stroke='%231b2a3a' stroke-width='3'/%3E%3Cpath d='M10 16H30M10 24H30M20 8V32' stroke='%231b2a3a' stroke-width='2.5'/%3E%3C/svg%3E">
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+  <a class="logo" href="/index.html"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="8" fill="#f2a900"/><rect x="10" y="8" width="20" height="24" fill="none" stroke="#1b2a3a" stroke-width="3"/><path d="M10 16H30M10 24H30M20 8V32" stroke="#1b2a3a" stroke-width="2.5"/></svg><span>Andes Civil<small>INGENIERÍA</small></span></a>
+  <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false">Menú</button>
+  <nav aria-label="Principal"><ul><li><a href="/index.html">Inicio</a></li><li><a href="/servicios.html">Servicios</a></li><li><a href="/faq.html">Preguntas frecuentes</a></li><li><a href="/contacto.html">Contacto</a></li><li><a href="/asistente.html" aria-current="page" class="cta">Asistente virtual</a></li></ul></nav>
+</div></header>
+<main>
+
+<div class="wrap chat-shell">
+  <aside class="chat-side">
+    <h3>Prueba preguntar</h3>
+    <div class="chips">
+      <button class="chip" data-q="¿Qué servicios ofrecen y cuánto cuesta un estudio de suelos?">¿Qué servicios ofrecen y cuánto cuesta un estudio de suelos?</button>
+      <button class="chip" data-q="¿Cuánto cuesta el diseño estructural de una casa de 120 m²?">¿Cuánto cuesta el diseño estructural de una casa de 120 m²?</button>
+      <button class="chip" data-q="¿Cuánto concreto necesito para una losa de 5 x 4 metros con 20 cm de espesor?">¿Cuánto concreto necesito para una losa de 5 x 4 m con 20 cm de espesor?</button>
+      <button class="chip" data-q="¿Cuánto costaría construir una casa de 150 m² con acabados estándar en Lima?">¿Cuánto costaría construir una casa de 150 m² estándar en Lima?</button>
+      <button class="chip" data-q="¿Qué pasa si reprogramo una visita con menos de 24 horas?">¿Qué pasa si reprogramo una visita con menos de 24 h?</button>
+      <button class="chip" data-q="Quiero agendar una visita técnica">Quiero agendar una visita técnica</button>
+    </div>
+    <p class="note" style="margin-top:18px">Las respuestas usan nuestro catálogo oficial y herramientas de cálculo. Los montos son referenciales.</p>
+  </aside>
+  <section class="chat-box" aria-label="Chat con el asistente virtual">
+    <div class="chat-head"><div class="avatar">A</div><div><b>Andi · Asistente virtual</b><small>Andes Civil Ingeniería</small></div><button id="chat-reset" type="button">Nueva conversación</button></div>
+    <div class="messages" id="messages" aria-live="polite"></div>
+    <form class="chat-input" id="chat-form"><textarea id="chat-text" rows="1" placeholder="Escribe tu consulta…" aria-label="Mensaje" maxlength="2000"></textarea><button id="chat-send" type="submit">Enviar</button></form>
+    <div class="disclaimer">El asistente no reemplaza a un ingeniero colegiado. No compartas datos sensibles.</div>
+  </section>
+</div>
+</main>
+<footer><div class="wrap">
+  <div class="cols">
+    <div><h4>Andes Civil Ingeniería</h4><p>Consultora de ingeniería civil en Lima. Diseño estructural, estudios de suelos, presupuestos, supervisión y licencias.</p></div>
+    <div><h4>Navegación</h4><ul><li><a href="/servicios.html">Servicios</a></li><li><a href="/faq.html">Preguntas frecuentes</a></li><li><a href="/contacto.html">Contacto</a></li><li><a href="/asistente.html">Asistente virtual</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li>Av. Ejemplo 123, Of. 405, San Isidro, Lima</li><li>+51 900 000 000</li><li>contacto@andescivil.example</li><li>Lun–Vie 8:30–18:00 · Sáb 9:00–13:00</li></ul></div>
+  </div>
+  <div class="legal">Sitio educativo. Empresa, precios y datos de contacto son ficticios y fueron creados para un proyecto del curso «Agentes IA: de la automatización visual al código».</div>
+</div></footer>
+<script src="/js/site.js"></script>
+<script src="/js/chat.js"></script>
+</body>
+</html>

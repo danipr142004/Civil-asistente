@@ -1,0 +1,6 @@
+# Dependencias que Vercel instala para la función api/chat.py
+langgraph>=1.0
+langchain-anthropic>=1.0
+langchain-core>=1.0
+pinecone>=7.0
+tzdata

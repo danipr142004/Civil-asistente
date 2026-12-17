@@ -1,0 +1,4 @@
+# Solo para generar el PDF y subirlo a Pinecone desde tu computadora
+-r requirements.txt
+pypdf
+reportlab
